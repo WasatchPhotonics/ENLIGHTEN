@@ -20,7 +20,7 @@ from wp_enlighten.ui.ScrollStealFilter import ScrollStealFilter
 from wp_enlighten.EnlightenFeature import EnlightenFeature
 
 # this is in wp_enlighten/Plugins/dist
-from wp_enlighten.assets.example_data.Plugins.Plugins.EnlightenPlugin import EnlightenPluginRequest
+from wp_enlighten.assets.example_data.Plugins.EnlightenPlugin import EnlightenPluginRequest
 
 from PySide6 import QtWidgets, QtCore
 from PySide6.QtCore import Qt

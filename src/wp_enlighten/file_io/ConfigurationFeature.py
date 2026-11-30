@@ -145,7 +145,7 @@ class ConfigurationFeature(EnlightenFeature):
             log.critical("failed to create test directory", exc_info=1)
 
     def stub_config(self):
-        if os.path.exists(self.config_dir)
+        if os.path.exists(self.config_dir):
             return
         
         self.stub_dir()
