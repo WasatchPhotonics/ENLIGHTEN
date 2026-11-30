@@ -30,7 +30,7 @@ from wp_enlighten.measurement.MeasurementsFeature import MeasurementsFeature
 from wp_enlighten.measurement.SaveOptionsFeature import SaveOptionsFeature
 from wp_enlighten.network.BLEManagerFeature import BLEManagerFeature
 from wp_enlighten.network.CloudManagerFeature import CloudManagerFeature
-from wp_enlighten.Plugins.PluginControllerFeature import PluginControllerFeature
+from wp_enlighten.assets.example_data.Plugins.PluginControllerFeature import PluginControllerFeature
 from wp_enlighten.post_processing.AbsorbanceFeature import AbsorbanceFeature
 from wp_enlighten.post_processing.AutoRamanFeature import AutoRamanFeature
 from wp_enlighten.post_processing.BaselineCorrectionFeature import BaselineCorrectionFeature

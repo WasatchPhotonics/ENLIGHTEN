@@ -64,9 +64,6 @@ Source: "dist\support_files\libusb_drivers\*"; Flags: recursesubdirs; DestDir: "
 ; Andor drivers
 Source: "dist\Andor\*"; DestDir: "{app}"; Flags: recursesubdirs ignoreversion
 
-; Plug-Ins
-Source: "..\plugins\*"; DestDir: "{app}\wp_enlighten\plugins"; Flags: recursesubdirs
-
 [Icons]
 Name: "{group}\{#MyAppName} {#ENLIGHTEN_VERSION}"; Filename: "{app}\{#MyAppExeName}"; IconFilename: "{app}\{#MyAppExeName}"
 Name: "{commondesktop}\{#MyAppName} {#ENLIGHTEN_VERSION}"; Filename: "{app}\{#MyAppExeName}"; Tasks: desktopicon
