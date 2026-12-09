@@ -4,6 +4,8 @@
 
 - 2026-??-?? 4.3.6
     - fix tooltip bug which broke BLE
+    - fixing unicode on MacOS
+    - added plugin Test.Unicode
 - 2026-11-02 4.3.5
     - LibraryMatchingFeature
         - respect common.USE_QT

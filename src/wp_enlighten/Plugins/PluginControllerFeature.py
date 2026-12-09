@@ -19,8 +19,8 @@ from wp_enlighten.util import unwrap
 from wp_enlighten.ui.ScrollStealFilter import ScrollStealFilter
 from wp_enlighten.EnlightenFeature import EnlightenFeature
 
-# this is in wp_enlighten/Plugins/dist
-from wp_enlighten.assets.example_data.Plugins.EnlightenPlugin import EnlightenPluginRequest
+# this is in wp_enlighten/assets/example_data/plugins, which needs to be in sys.path
+from EnlightenPlugin import EnlightenPluginRequest
 
 from PySide6 import QtWidgets, QtCore
 from PySide6.QtCore import Qt
@@ -151,8 +151,8 @@ class PluginControllerFeature(EnlightenFeature):
 
         # configure our search directories
         self.plugin_dirs = [
-            os.path.join(common.get_asset_dir(), r"example_data/Plugins", "Plugins"), # for developers running from source or package
-            os.path.join(common.get_default_data_dir(), "plugins")  # (installed EnlightenSpectra/plugins)
+            os.path.join(common.get_asset_dir(), "example_data", "plugins"), # for developers running from ENLIGHTEN source or PIP package
+            os.path.join(common.get_default_data_dir(), "plugins")  # pre-copied tree of EnlightenSpectra/plugins
         ]
         self.initialize_python_path()
         self.module_infos = self.find_all_plugins()
@@ -235,7 +235,7 @@ class PluginControllerFeature(EnlightenFeature):
             return
 
         asset_dir = common.get_asset_dir()
-        plugin_src = os.path.join(asset_dir, "example_data/Plugins", "Plugins")
+        plugin_src = os.path.join(asset_dir, "example_data", "plugins")
         if not os.path.exists(plugin_src):
             log.error(f"couldn't find plugin src {plugin_src} so not creating stub")
             return
