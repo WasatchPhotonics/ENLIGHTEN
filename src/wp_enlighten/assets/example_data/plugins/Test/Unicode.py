@@ -2,6 +2,7 @@ import logging
 import random
 
 from PySide6.QtWidgets import QDialog, QPushButton, QVBoxLayout, QHBoxLayout, QTableWidget, QTableWidgetItem, QAbstractItemView
+from PySide6.QtCore import Qt
 
 from wp_enlighten.util import get_bullet, unwrap
 
@@ -62,7 +63,9 @@ class TestSelector(QDialog):
             log.error("exception constructing table", exc_info=1)
 
         # @todo move to enlighten.css 
-        self.setStyleSheet("""QTableView::item::selected, QTableView::item::selected:hover { background: darkblue; color: silver }""")
+        # self.setStyleSheet("""QTableView::item::selected, QTableView::item::selected:hover { background: darkblue; color: silver }""")
+
+        self.setWindowFlags(self.windowFlags() | Qt.WindowType.WindowStaysOnTopHint)
 
         self.reset()
 
@@ -108,9 +111,9 @@ class TestSelector(QDialog):
         for item in items:
             row = item.row()
 
-            sn = self.row_to_sn.get(row, None)
-            if sn is None:
-                log.error(f"row {row} has no SN?!")
+            label = self.row_to_label.get(row, None)
+            if label is None:
+                log.error(f"row {row} has no label?!")
 
             self.selected_label = label
             log.debug(f"user selected {label}")
@@ -119,7 +122,7 @@ class TestSelector(QDialog):
 
         # connection strength
         rssi_num_str = f"RSSI {rssi:0.2f}"
-        log.debug(f"rssi_num_str {rssi_num_str}")
+        log.debug(f"add_to_table: rssi_num_str {rssi_num_str}")
 
         rssi_bar_str = self.rssi_to_bars(rssi)
         log.debug(f"rssi_bar_str {rssi_bar_str}")
@@ -151,6 +154,8 @@ class TestSelector(QDialog):
         except:
             log.error("exception updating QTableWidget", exc_info=1)
 
+        log.debug("add_to_table done")
+
     def rssi_to_bars(self, rssi):
         cnt = 3 if rssi > -60 else 2 if rssi > -85 else 1
         log.debug(f"rssi_to_bars: cnt {cnt}")
@@ -160,12 +165,14 @@ class TestSelector(QDialog):
 
 class Unicode(EnlightenPluginBase):
     """
-    This plugin is to attempt writing specific unicode characters into specific 
+    This plugin was an attempt to write specific unicode characters into specific 
     Qt objects so we can see which, if any, crash ENLIGHTEN on specific operating
     systems.
 
     This was created after discovering that writing 🟢 to BLEManager's BLESelector
     crashed Python, even though • worked fine.
+
+    The end-result of this test was creation of wp_enlighten.ui.EmojiFeature.
     """
 
     def get_configuration(self):
@@ -177,10 +184,24 @@ class Unicode(EnlightenPluginBase):
             # these are all okay
             "one", "two", "three",
             "cm⁻¹", "°C",  "ENLIGHTEN™", "ⓘ ", "Bluetooth® LE", 
+            "Ångstrom", "Å/cm⁻¹", "Hb (µmol/l Hb)", 
 
-            # not tested
-            "💥 Not", "Photons ⚠️", "Ångstrom", "Å/cm⁻¹", "Hb (µmol/l Hb)", 
-            "⏩ ", "🎄", "🎃", "☘️", "❤️", "🎉", "🦃", "🐰", "🟢", "🛜 ", "📶", "✌️", "📋" ]
+            # MacOS Qt struggles with these, although MacOS Python itself is fine
+            "bang",             "💥", 
+            "warning",          "⚠️", 
+            "fast-forward",     "⏩ ", 
+            "christmas",        "🎄", 
+            "halloween",        "🎃", 
+            "clover",           "☘️", 
+            "heart",            "❤️", 
+            "party",            "🎉", 
+            "thanksgiving",     "🦃", 
+            "easter",           "🐰", 
+            "green bullet",     "🟢", 
+            "wifi",             "🛜 ", 
+            "bar chart",        "📶", 
+            "peace",            "✌️", 
+            "clipboard",        "📋" ]
         self.index = 0
         self.count = len(self.labels)
 

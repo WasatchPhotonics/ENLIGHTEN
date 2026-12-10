@@ -292,7 +292,8 @@ class BatchCollectionFeature(EnlightenFeature):
         if not self.enabled:
             s = "Batch Collection is <b>Disabled</b>."
         else:
-            s = """<p>Because Batch Collection is <b>Enabled</b>, a new ⏩ button will be added to the Scope Controls.
+            fast_forward = self.ctl.emoji("fast-forward", "≫")
+            s = f"""<p>Because Batch Collection is <b>Enabled</b>, a new {fast_forward} button will be added to the Scope Controls.
                    Clicking this will start a new Batch Collection.</p>"""
 
             if self.batch_count == 0:

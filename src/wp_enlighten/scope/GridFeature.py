@@ -19,11 +19,16 @@ class GridFeature(EnlightenFeature):
         self.button.clicked.connect(self.toggle)
 
         self.ctl.gui.set_tooltip(self.button, "show or hide graph grid")
-        self.button.setWhatsThis(unwrap("""
-                Convenience shortcut to show or hide a grid on the main graph. 
-                You can fine-tune the grid by right-clicking on the graph. 
 
-                This button was brought to you by Caleb ✌️"""))
+        whats_this = unwrap("""
+            Convenience shortcut to show or hide a grid on the main graph. 
+            You can fine-tune the grid by right-clicking on the graph. 
+
+            This button was brought to you by Caleb """)
+        peace = self.ctl.emoji.get("peace", "")
+        whats_this += f" {peace}" if peace else "."
+        self.button.setWhatsThis(whats_this)
+
 
     def toggle(self):
         self.enabled = not self.enabled

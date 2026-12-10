@@ -128,6 +128,9 @@ def is_today(mon, day, year=None):
     return today == then
     
 def get_bullet():
+    if self.ctl.emoji.is_mac:
+        return "⚫︎"
+
     if   is_today(12, 25): return "🎄"
     elif is_today(10, 31): return "🎃"
     elif is_today( 3, 17): return "☘️"
