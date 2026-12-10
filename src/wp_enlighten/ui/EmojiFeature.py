@@ -12,7 +12,7 @@ class EmojiFeature(EnlightenFeature):
     """
 
     def __init__(self, ctl):
-        self.ctl = ctl
+        super().__init__(ctl)
 
         self.is_mac = "macOS" in platform.platform()
 
