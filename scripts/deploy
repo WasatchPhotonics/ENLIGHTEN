@@ -27,7 +27,7 @@ function upload()
     fi
     FULL_REMOTE_PATH="www/$REMOTE_PATH"
 
-    if ssh ${REMOTE_USERNAME}@wasatchphotonics.com ls $FULL_REMOTE_PATH 1>/dev/null 2>&1
+    if ssh ${REMOTE_USERNAME}@${REMOTE_HOST} ls $FULL_REMOTE_PATH 1>/dev/null 2>&1
     then
         echo "ERROR: $FULL_REMOTE_PATH already found on remote host (manually remove/rename then retry)"
         if $FORCE
@@ -40,17 +40,18 @@ function upload()
         echo "$FULL_REMOTE_PATH does not currently exist on remote host"
     fi
 
-    scp $LOCAL_NAME ${REMOTE_USERNAME}@wasatchphotonics.com:$FULL_REMOTE_PATH
+    scp $LOCAL_NAME ${REMOTE_USERNAME}@${REMOTE_HOST}:$FULL_REMOTE_PATH
 
     mv -f $LOCAL_NAME releases
 
-    echo "File posted to https://wasatchphotonics.com/$REMOTE_PATH"
+    echo "File posted to https://${REMOTE_HOST}/$REMOTE_PATH"
 }
 
 ################################################################################
 # setup
 ################################################################################
 
+REMOTE_HOST=${WP_WEBSERVER}
 WIN_USER=$USERNAME
 IS_GIT_BASH=false
 IS_WSL=false
@@ -73,6 +74,12 @@ fi
 ################################################################################
 # read parameters
 ################################################################################
+
+if [ "${REMOTE_HOST}" = "" ]
+then
+    echo "\$WP_WEBSERVER not defined!"
+    read -p "Remote Host:" REMOTE_HOST
+fi
 
 read -p "Username:   " REMOTE_USERNAME
 read -p "Version:    " VERSION 
@@ -165,14 +172,14 @@ if $IS_GIT_BASH
 then
     echo "rsync... (from Git Bash via WSL Ubuntu)"
     # this can probably be simplified, but works IFF host has WSL Ubuntu installed
-    MSYS_NO_PATHCONV=1 wsl -d Ubuntu -u ${WIN_USER} script -q -c "rsync --archive --verbose --progress /mnt${PWD}/docs/doxygen/html/ ${REMOTE_USERNAME}@wasatchphotonics.com:www/api/ENLIGHTEN/" /dev/null
+    MSYS_NO_PATHCONV=1 wsl -d Ubuntu -u ${WIN_USER} script -q -c "rsync --archive --verbose --progress /mnt${PWD}/docs/doxygen/html/ ${REMOTE_USERNAME}@${REMOTE_HOST}:www/api/ENLIGHTEN/" /dev/null
 else
     echo "rsync..."
-    rsync --archive --verbose --progress docs/doxygen/html/ ${REMOTE_USERNAME}@wasatchphotonics.com:www/api/ENLIGHTEN/
+    rsync --archive --verbose --progress docs/doxygen/html/ ${REMOTE_USERNAME}@${REMOTE_HOST}:www/api/ENLIGHTEN/
 echo
 
 echo "scp..."
-scp docs/ENLIGHTEN_CHANGELOG.html ${REMOTE_USERNAME}@wasatchphotonics.com:www/binaries/apps/enlighten/README.html
+scp docs/ENLIGHTEN_CHANGELOG.html ${REMOTE_USERNAME}@${REMOTE_HOST}:www/binaries/apps/enlighten/README.html
 echo
 
 ################################################################################

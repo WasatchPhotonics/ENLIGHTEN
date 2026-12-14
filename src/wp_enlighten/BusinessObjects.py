@@ -60,6 +60,7 @@ from wp_enlighten.ui.ClipboardFeature import ClipboardFeature
 from wp_enlighten.ui.Colors import Colors
 from wp_enlighten.ui.CorrectionStatusFeature import CorrectionStatusFeature
 from wp_enlighten.ui.DidYouKnowFeature import DidYouKnowFeature
+from wp_enlighten.ui.EmojiFeature import EmojiFeature
 from wp_enlighten.ui.FocusListener import FocusListener
 from wp_enlighten.ui.GuideFeature import GuideFeature
 from wp_enlighten.ui.GUIFeature import GUIFeature
@@ -111,6 +112,7 @@ class BusinessObjects:
         ctl.detector_temperature = None
         ctl.eeprom_editor = None
         ctl.eeprom_writer = None
+        ctl.emoji = None
         ctl.etalon_correction = None
         ctl.external_trigger = None
         ctl.file_manager = None
@@ -237,6 +239,7 @@ class BusinessObjects:
         ctl.richardson_lucy             = RichardsonLucyFeature(ctl)
         ctl.dfu                         = DFUFeature(ctl)
         ctl.plugin_controller           = PluginControllerFeature(ctl)
+        ctl.emoji                       = EmojiFeature(ctl)
         ctl.grid                        = GridFeature(ctl)
         ctl.area_scan                   = AreaScanFeature(ctl)
         ctl.etalon_correction           = EtalonCorrectionFeature(ctl)

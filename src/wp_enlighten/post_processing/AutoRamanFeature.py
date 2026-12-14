@@ -195,7 +195,7 @@ class AutoRamanFeature(EnlightenFeature):
                                measurement. While the measurement is in progress, the
                                standard laser control buttons will be disabled, but you
                                can halt the Auto-Raman measurement at any time by pressing
-                               the 'Stop' button (⏹️) on the VCR controls."""),
+                               the 'Stop' button on the VCR controls."""),
                 checkbox_text="Don't show again")
 
             if not result["ok"]:

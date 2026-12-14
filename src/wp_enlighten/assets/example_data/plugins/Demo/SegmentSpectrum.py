@@ -21,7 +21,7 @@ class SegmentSpectrum(EnlightenPluginBase):
         self.has_other_graph = True
         self.graph_type      = 'xy'
         self.x_axis_label    = "Data Point"
-        self.y_axis_label    = "💥 Not Photons ⚠️"
+        self.y_axis_label    = "Not Photons"
 
     def button_callback(self):
         """ open the Device Manager, just for funz """

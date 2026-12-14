@@ -43,6 +43,8 @@ class DidYouKnowFeature(EnlightenFeature):
         def tip(title, image, text):
             self.tips.append(Tip(title, image, text))
 
+        clipboard = self.ctl.emoji.get("clipboard", "❐")
+
         tip("Keyboard Shortcuts", "keyboard_shortcuts", 'Mouse-over the "Help" button for an on-screen cheat-sheet of keyboard shortcuts.')
         tip("What's This?", "whats_this", """
          <p>Click the 'What's This' button ⓘ  to change your cursor into an arrow 
@@ -113,9 +115,9 @@ class DidYouKnowFeature(EnlightenFeature):
                that's why we added an optional audible indicator as an added level of safety
                for those who wish it. Use the Settings view to opt-in to Audible Feedback if
                you prefer to hear that comforting warble to let you know when you're emitting.</p>""")
-        tip("Copy Graph to Excel", "clipboard", """
+        tip("Copy Graph to Excel", "clipboard", f"""
             <p>Most graphs in ENLIGHTEN™, including the main Scope, have a 
-               "clipboard" 📋 icon in the upper corner. You can click that at 
+               "clipboard" {clipboard} icon in the upper corner. You can click that at 
                any time (or just <b>hit Ctrl-C</b>) to copy all data from the 
                graph to the computer's system clipboard for copy-pasting between 
                applications.</p>
@@ -123,10 +125,10 @@ class DidYouKnowFeature(EnlightenFeature):
                Microsoft Excel for quick processing and charting. If multiple 
                traces are visible on the graph, each are included in the 
                clipboard output as separate columns.</p>""")
-        tip("Copy EEPROM to Excel", "clipboard", """
+        tip("Copy EEPROM to Excel", "clipboard", f"""
             <p>If you're juggling multiple spectrometers, it can be important to track the
                settings, configuration and calibration of each. The Hardware view in ENLIGHTEN™
-               has a little 📋 clipboard icon atop the EEPROM contents, and clicking that will
+               has a little {clipboard} clipboard icon atop the EEPROM contents, and clicking that will
                copy the entire table to your computer's system clipboard for copy-pasting into
                Excel, Notepad or other programs.</p>""")
         tip("Selective Export", "export_selected", """

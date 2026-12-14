@@ -2,6 +2,12 @@
 
 ## 4.3 PyPi
 
+- 2026-??-?? 4.3.6
+    - relocated distribution plugins to assets/example_data
+    - GUI (tooltip / emoji fixes)
+        - fix tooltip bug which broke BLE
+        - added EmojiFeature (fixed unicode on MacOS)
+        - added plugin Test.Unicode
 - 2026-11-02 4.3.5
     - LibraryMatchingFeature
         - respect common.USE_QT

@@ -21,8 +21,9 @@ os.environ["BLINKA_FT232H"]="1" # used to allow SPI with FT232H
 os.environ["QT_AUTO_SCREEN_SCALE_FACTOR"] = "1"
 
 # add "sub-paths" to low-level folders we wish to treat as packages
-for sub_path in [ os.path.join(str(Path(__file__).parent), "assets", "uic_qrc"),
-                  os.path.join(str(Path(__file__).parent), "Plugins", "dist") ]:
+asset_dir = os.path.join(str(Path(__file__).parent), "assets")
+for sub_path in [ os.path.join(asset_dir, "uic_qrc"), 
+                  os.path.join(asset_dir, "example_data", "plugins") ]:
     if sub_path not in sys.path:
         sys.path.append(sub_path)
 
