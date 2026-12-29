@@ -14,6 +14,10 @@ This plugin is a front end in Enlighten to the x/y Mapper
 
 
 Change Log:
+- 12-29-2026
+    - Removed references to USE_QT as it wasn't needed anymore
+    - Updated the auto raman call to actually work without instantiating it a second time.
+    - Updated version number to 1.3
 - 08-03-2026    
     - Zero position button and related function removed (currently commented incase there is a use to keep it)
     - X Target and Y Target can no longer be negative
@@ -192,16 +196,14 @@ class Mapper(EnlightenPluginBase):
         )
 
         self.has_other_graph = False
-        self.block_enlighten = False        
-        common.USE_QT = False
+        self.block_enlighten = False
 
         # ###########################
         # Mapper Definitions
         # ########################### 
         self.mapper = MapperArduino.Mapper()
-        #self.arf = AutoRamanFeature.__new__(AutoRamanFeature)
-        #self.arf = AutoRamanFeature.__new__(AutoRamanFeature(self.ctl))
-        self.arf = AutoRamanFeature(self.ctl)
+        #self.arf = AutoRamanFeature(self.ctl)
+        self.arf = self.ctl.auto_raman
         
         # Moves to home to set the initial location
         self.home_mapper()
@@ -398,7 +400,6 @@ class Mapper(EnlightenPluginBase):
 
     def disconnect(self):
         #self.home_mapper()
-        common.USE_QT = True
         self.mapper.y.find_home_position()
         self.mapper.x.find_home_position()
         self.mapper.disconnect()
