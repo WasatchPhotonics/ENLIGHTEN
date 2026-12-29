@@ -14,10 +14,6 @@ This plugin is a front end in Enlighten to the x/y Mapper
 
 
 Change Log:
-- 12-29-2026
-    - Removed references to USE_QT as it wasn't needed anymore
-    - Updated the auto raman call to actually work without instantiating it a second time.
-    - Updated version number to 1.3
 - 08-03-2026    
     - Zero position button and related function removed (currently commented incase there is a use to keep it)
     - X Target and Y Target can no longer be negative
@@ -44,6 +40,10 @@ Change Log:
     - Updated the start cell 1 values to reflect being able to reach the first row
     - Set common.USE_QT to false in the configuration to prevent errors
         - This allows use of the plugin with version 4.3+
+- 12-29-2026
+    - Removed references to USE_QT as it wasn't needed anymore
+    - Updated the auto raman call to actually work without instantiating it a second time.
+    - Updated version number to 1.3
 
 Questions:
 - currently completes the X-axis movement then the Y-axis movement, can/should we do both simultaneously? 
