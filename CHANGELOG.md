@@ -8,6 +8,8 @@
         - fix tooltip bug which broke BLE
         - added EmojiFeature (fixed unicode on MacOS)
         - added plugin Test.Unicode
+	- Plugins
+		- RnD.Mapper plugin updated to work in newer Enlighten versions
 - 2026-11-02 4.3.5
     - LibraryMatchingFeature
         - respect common.USE_QT
