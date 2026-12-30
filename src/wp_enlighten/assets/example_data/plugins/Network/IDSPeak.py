@@ -10,18 +10,29 @@ class IDSPeak(EnlightenPluginBase):
     """
     Tell the Controller to attempt to connect to an IDS camera via the IDSPeak SDK.
     """
-
+    
     def get_configuration(self):
         self.name = "IDS Peak"
         self.streaming = False
         self.process_requests = False
+        
+        spec = self.ctl.current_spectrometer()
+        if spec.settings.eeprom.detector == "IMX662":
+            self.height = 1096
+            self.width = 1936
+        elif spec.settings.eeprom.detector == "IMX664":
+            self.height = 1536
+            self.width = 2704
+        else:
+            self.height = 1096
+            self.width = 1936
 
         choices = IDSCamera.SUPPORTED_CONVERSIONS
-
+        
         # self.field(name="Connect", direction="input", datatype="button", callback=self.connect_callback, tooltip="Attempt to connect to an IDS camera via the IDSPeak SDK")
         self.field(name="Format Name",direction="input", datatype="combobox", choices=choices, callback=self.format_callback, tooltip="Image format used for vertical binning")
-        self.field(name="Start Line", direction="input", datatype=int, initial=0, minimum=0, maximum=1079, callback=self.roi_callback, tooltip="Vertical ROI start line")
-        self.field(name="Stop Line",  direction="input", datatype=int, initial=0, minimum=0, maximum=1079, callback=self.roi_callback, tooltip="Vertical ROI stop line")
+        self.field(name="Start Line", direction="input", datatype=int, initial=0, minimum=0, maximum=self.height, callback=self.roi_callback, tooltip="Vertical ROI start line")
+        self.field(name="Stop Line",  direction="input", datatype=int, initial=self.height, minimum=0, maximum=self.height, callback=self.roi_callback, tooltip="Vertical ROI stop line")
 
         device_id = DeviceID(label="IDSPeak")
         log.debug(f"adding to other_device_ids: {device_id}")
@@ -70,13 +81,14 @@ class IDSPeak(EnlightenPluginBase):
 
     def roi_callback(self):
         spec = self.ctl.current_spectrometer()
+        
         if spec is None:
             return
 
         start_line = int(self.get_widget_from_name("Start Line").value())
         stop_line  = int(self.get_widget_from_name("Stop Line") .value())
 
-        if start_line >= stop_line or start_line < 0 or stop_line > 1079:
+        if start_line >= stop_line or start_line < 0 or stop_line > self.height:
             log.debug(f"invalid range: ({start_line}, {stop_line})")
             return
 
