@@ -23,6 +23,9 @@ class IDSPeak(EnlightenPluginBase):
         elif spec.settings.eeprom.detector == "IMX664":
             self.height = 1536
             self.width = 2704
+        else:
+            self.height = 1096
+            self.width = 1936
 
         choices = IDSCamera.SUPPORTED_CONVERSIONS
         
