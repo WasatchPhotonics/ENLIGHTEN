@@ -7906,7 +7906,7 @@ class Ui_MainWindow(object):
         sizePolicy21.setVerticalStretch(0)
         sizePolicy21.setHeightForWidth(self.controlWidget.sizePolicy().hasHeightForWidth())
         self.controlWidget.setSizePolicy(sizePolicy21)
-        self.controlWidget.setMaximumSize(QSize(260, 16777215))
+        self.controlWidget.setMaximumSize(QSize(300, 16777215))
         self.controlWidget_grid = QGridLayout(self.controlWidget)
         self.controlWidget_grid.setSpacing(0)
         self.controlWidget_grid.setObjectName(u"controlWidget_grid")
