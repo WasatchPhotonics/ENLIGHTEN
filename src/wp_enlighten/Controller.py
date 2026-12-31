@@ -1493,6 +1493,9 @@ class Controller:
         matched_take_one = False
         if spec.app_state.take_one_request:
             # is this that Reading?
+            log.debug(f"app_state.take_one_request.request_id: {spec.app_state.take_one_request.request_id}")
+            log.debug(f"take_one_request.request_id: {reading.take_one_request.request_id}")
+            
             if reading.take_one_request:
                 if reading.take_one_request.request_id == spec.app_state.take_one_request.request_id:
                     log.debug(f"TakeOneRequest matched: {spec.app_state.take_one_request}")
